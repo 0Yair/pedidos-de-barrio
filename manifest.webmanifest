@@ -1,0 +1,15 @@
+{
+  "name": "Pedidos de Barrio",
+  "short_name": "Pedidos",
+  "description": "Pedidos, extras y corte de caja para locales de comida.",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#171412",
+  "theme_color": "#9a3412",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
