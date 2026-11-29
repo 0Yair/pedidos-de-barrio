@@ -1,5 +1,5 @@
 // Copia local de la app para que abra sin internet. Los pedidos ya viven en el teléfono (localStorage).
-const CACHE = 'pedidos-v1';
+const CACHE = 'cuadra-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (e) => {

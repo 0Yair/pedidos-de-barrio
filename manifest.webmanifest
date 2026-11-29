@@ -1,7 +1,7 @@
 {
-  "name": "Pedidos de Barrio",
-  "short_name": "Pedidos",
-  "description": "Pedidos, extras y corte de caja para locales de comida.",
+  "name": "Cuadra",
+  "short_name": "Cuadra",
+  "description": "Que no se te escape ni un taco: pedidos, extras y corte de caja.",
   "lang": "es-MX",
   "start_url": "./",
   "scope": "./",
