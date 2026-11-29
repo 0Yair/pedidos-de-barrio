@@ -1,0 +1,24 @@
+# Cuadra en hosting con Apache (cPanel, p. ej. Banahosting).
+# Funciona en la raíz de un dominio, en un subdominio o en una subcarpeta.
+
+# 1) Forzar https: sin https el celular no guarda la copia para abrir sin internet.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# 2) Tipo correcto para el archivo de instalación.
+AddType application/manifest+json .webmanifest
+
+# 3) Caché: los archivos con huella (assets/) se guardan mucho tiempo;
+#    la página, el service worker y el manifiesto siempre se revisan, para que lleguen las actualizaciones.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|svg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "^(index\.html|sw\.js|manifest\.webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
